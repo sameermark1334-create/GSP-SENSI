@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="purple" data-bw-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSP Rolex Sensi | Glass Sensi Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay hidden" aria-hidden="true">
+    <div class="glass-card loader-box">
+      <div class="loader-ring"></div>
+      <p id="loaderText" class="loader-text">Initializing GSP Glass Engine...</p>
+    </div>
+  </div>
+
+  <!-- Top Navigation & 7-Color Animated Theme Bar -->
+  <header class="top-chrome glass-panel">
+    <div class="brand-row">
+      <button id="menuToggleBtn" class="icon-btn glass-pill" type="button" aria-label="Open Menu">
+        <span class="hamburger-lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+
+      <div class="brand-identity">
+        <span class="brand-badge">GSP</span>
+        <div>
+          <h1 class="brand-title">GSP Rolex Sensi</h1>
+          <p id="versionTag" class="brand-subtitle">OB56 SENSI • GLASS EDITION</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="adminQuickBtn" class="chip-btn glass-pill" type="button">Admin</button>
+        <button id="lockAppBtn" class="chip-btn glass-pill hidden" type="button">Lock</button>
+      </div>
+    </div>
+
+    <!-- 7 Animated Color Themes (Including Black & White) -->
+    <div class="theme-bar" role="group" aria-label="Select Animated Color Theme">
+      <span class="theme-label">Themes (7):</span>
+      <div id="themeSwatches" class="swatch-list">
+        <button class="swatch-btn active" data-theme="purple" title="Royal Purple" aria-label="Royal Purple"></button>
+        <button class="swatch-btn" data-theme="blue" title="Cyber Blue" aria-label="Cyber Blue"></button>
+        <button class="swatch-btn" data-theme="red" title="Crimson Red" aria-label="Crimson Red"></button>
+        <button class="swatch-btn" data-theme="emerald" title="Emerald Green" aria-label="Emerald Green"></button>
+        <button class="swatch-btn" data-theme="gold" title="Solar Gold" aria-label="Solar Gold"></button>
+        <button class="swatch-btn" data-theme="cyan" title="Neon Cyan" aria-label="Neon Cyan"></button>
+        <button class="swatch-btn swatch-bw" data-theme="bw" title="Black & White (Dark/Light)" aria-label="Black and White">
+          <span class="bw-half-dark"></span><span class="bw-half-light"></span>
+        </button>
+      </div>
+      <button id="bwToggleBtn" class="mini-pill glass-pill hidden" type="button">B&amp;W: Dark</button>
+    </div>
+  </header>
+
+  <!-- Slide-out Three-Line Menu Drawer -->
+  <aside id="sideDrawer" class="drawer-backdrop hidden" aria-hidden="true">
+    <nav class="drawer-panel glass-panel" aria-label="Main Navigation">
+      <div class="drawer-header">
+        <h2>GSP Rolex Menu</h2>
+        <button id="closeDrawerBtn" class="icon-btn glass-pill" type="button" aria-label="Close Menu">✕</button>
+      </div>
+
+      <div class="drawer-links">
+        <a id="navInstagram" class="drawer-link glass-card" href="https://www.instagram.com/gsprolex?cnvx=MWRtem5vZ3Q2eGtlcA==" target="_blank" rel="noopener noreferrer">
+          <span class="link-title">Instagram (@gsprolex)</span>
+          <span class="link-sub">Official Profile &amp; Reels</span>
+        </a>
+
+        <a id="navYoutube" class="drawer-link glass-card" href="https://youtube.com/@gsprolex?si=V_91rA9tZlrKGqiP" target="_blank" rel="noopener noreferrer">
+          <span class="link-title">YouTube (@gsprolex)</span>
+          <span class="link-sub">Montages, Sensi &amp; Updates</span>
+        </a>
+
+        <button id="navSupportBtn" class="drawer-link glass-card text-left" type="button">
+          <span class="link-title">Support (Instagram &amp; Telegram)</span>
+          <span class="link-sub">Direct DM Redirect + Auto-Copy</span>
+        </button>
+
+        <button id="navPhoneSettingsBtn" class="drawer-link glass-card text-left" type="button">
+          <span class="link-title">Phone Settings Guide</span>
+          <span class="link-sub">Android &amp; iOS Device Tweaks</span>
+        </button>
+
+        <button id="navAdminBtn" class="drawer-link glass-card text-left" type="button">
+          <span class="link-title">Admin Control Panel</span>
+          <span class="link-sub">Sections, Paid Toggle &amp; Config</span>
+        </button>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main-container">
+    <!-- 1. Password Gate View -->
+    <section id="authView" class="view-section">
+      <div class="glass-card auth-card">
+        <div class="crest-box">
+          <div class="crest-crown">👑</div>
+          <h2>GSP ROLEX SENSI</h2>
+          <p>Enter access password to unlock Free &amp; Paid Sensi</p>
+        </div>
+
+        <form id="loginForm" class="stack-gap">
+          <label class="field-group">
+            <span>Access Password</span>
+            <input id="accessPasswordInput" type="password" placeholder="Enter password (e.g. gsprolex)" autocomplete="off" required />
+          </label>
+          <button type="submit" class="primary-btn glass-btn">Unlock Access</button>
+          <p id="authErrorMsg" class="error-text hidden"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. Main Hub View (Free Sensi + Paid Sensi + Custom Sections + Support) -->
+    <section id="hubView" class="view-section hidden">
+      <div id="announcementBanner" class="glass-card notice-card hidden"></div>
+
+      <!-- Free Sensitivity Card -->
+      <div class="glass-card hub-card">
+        <div class="card-head">
+          <div>
+            <span class="tag-pill">FREE ACCESS</span>
+            <h3>Free Sensitivity</h3>
+            <p>Select any phone brand, model, RAM/ROM &amp; drag style</p>
+          </div>
+          <button id="openFreeSensiBtn" class="action-btn glass-btn" type="button">Open Free</button>
+        </div>
+
+        <div class="sub-actions-row">
+          <button id="openPhoneSettingsBtn" class="secondary-btn glass-pill" type="button">
+            Phone Settings (Android / iOS) →
+          </button>
+        </div>
+      </div>
+
+      <!-- Paid Sensitivity Card -->
+      <div id="paidHubCard" class="glass-card hub-card">
+        <div class="card-head">
+          <div>
+            <span class="tag-pill premium-tag">PAID FILE &amp; SETUP</span>
+            <h3>Paid Sensitivity</h3>
+            <p>iOS, Android &amp; PC Emulators • QR + UTR + Auto-Copy DM</p>
+          </div>
+          <button id="openPaidSensiBtn" class="action-btn glass-btn" type="button">Open Paid</button>
+        </div>
+        <p id="paidDisabledNote" class="muted-note hidden">Paid Sensitivity is currently disabled by Admin.</p>
+      </div>
+
+      <!-- Dynamic Admin-Added Sections Container -->
+      <div id="customSectionsContainer" class="stack-gap"></div>
+
+      <!-- Support Card -->
+      <div class="glass-card hub-card support-card">
+        <h3>Support &amp; Direct Contact</h3>
+        <p>Need help or order delivery? Choose Instagram or Telegram—your details copy automatically.</p>
+        <div class="dual-btn-row">
+          <button id="supportIgBtn" class="secondary-btn glass-pill" type="button">Instagram DM</button>
+          <button id="supportTgBtn" class="secondary-btn glass-pill" type="button">Telegram DM</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Free Sensitivity Sub-View -->
+    <section id="freeSensiView" class="view-section hidden">
+      <div class="view-topbar">
+        <button class="back-btn glass-pill" data-back="hubView" type="button">← Back</button>
+        <h2>Free Sensitivity</h2>
+      </div>
+
+      <div class="glass-card stack-gap">
+        <div class="grid-2">
+          <label class="field-group">
+            <span>Phone Brand (All Brands)</span>
+            <select id="freeBrandSelect"></select>
+          </label>
+
+          <label class="field-group">
+            <span>Phone Model</span>
+            <select id="freeModelSelect"></select>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label class="field-group">
+            <span>RAM / ROM Variant</span>
+            <select id="freeRamRomSelect"></select>
+          </label>
+
+          <label class="field-group">
+            <span>Drag Style</span>
+            <select id="freeDragSelect">
+              <option value="balanced">Balanced Snap Drag</option>
+              <option value="fast">Fast High-Drag</option>
+              <option value="smooth">Smooth Controlled Drag</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="generateFreeSensiBtn" class="primary-btn glass-btn" type="button">Generate Free Sensi</button>
+      </div>
+
+      <div id="freeSensiResult" class="glass-card result-card hidden"></div>
+
+      <!-- Phone Settings Entry Below Sensitivity -->
+      <div class="glass-card phone-settings-banner">
+        <div>
+          <h4>Phone Settings Guide</h4>
+          <p>Check recommended Android &amp; iOS display, touch, and pointer settings.</p>
+        </div>
+        <button id="freeToPhoneSettingsBtn" class="action-btn glass-btn" type="button">Phone Settings</button>
+      </div>
+    </section>
+
+    <!-- 4. Phone Settings Sub-View (Android vs iOS) -->
+    <section id="phoneSettingsView" class="view-section hidden">
+      <div class="view-topbar">
+        <button class="back-btn glass-pill" data-back="hubView" type="button">← Back</button>
+        <h2>Phone Settings</h2>
+      </div>
+
+      <div class="glass-card stack-gap">
+        <div class="tab-switch-row" role="tablist">
+          <button id="tabAndroidSettings" class="tab-btn active" type="button" data-os="android">Android Settings</button>
+          <button id="tabIosSettings" class="tab-btn" type="button" data-os="ios">iOS Settings</button>
+        </div>
+
+        <div id="phoneSettingsContent" class="settings-list"></div>
+      </div>
+    </section>
+
+    <!-- 5. Paid Sensitivity Flow Sub-View (Platform -> Details -> QR -> UTR/Proof -> Auto-Copy & IG/TG) -->
+    <section id="paidSensiView" class="view-section hidden">
+      <div class="view-topbar">
+        <button class="back-btn glass-pill" data-back="hubView" type="button">← Back</button>
+        <h2>Paid Sensitivity</h2>
+      </div>
+
+      <!-- Step 1: Platform Selection (iOS / Android / PC) -->
+      <div id="paidStepPlatform" class="glass-card stack-gap">
+        <h3>Step 1: Select Platform</h3>
+        <div class="platform-grid">
+          <button class="platform-card glass-btn" data-platform="iOS" type="button">
+            <span class="platform-name">iOS</span>
+            <span id="priceLabeliOS" class="platform-price">₹199</span>
+          </button>
+          <button class="platform-card glass-btn" data-platform="Android" type="button">
+            <span class="platform-name">Android</span>
+            <span id="priceLabelAndroid" class="platform-price">₹149</span>
+          </button>
+          <button class="platform-card glass-btn" data-platform="PC" type="button">
+            <span class="platform-name">PC / Emulators</span>
+            <span id="priceLabelPC" class="platform-price">₹249</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Device / Emulator & Preset RAM/ROM -->
+      <div id="paidStepDetails" class="glass-card stack-gap hidden">
+        <div class="step-header-row">
+          <h3 id="paidDetailsTitle">Step 2: Device Details</h3>
+          <button id="backToPlatformBtn" class="mini-pill glass-pill" type="button">Change Platform</button>
+        </div>
+
+        <div id="paidAndroidFields" class="stack-gap hidden">
+          <label class="field-group">
+            <span>Select Brand (Optional / Preset)</span>
+            <select id="paidAndroidBrandSelect"></select>
+          </label>
+          <label class="field-group">
+            <span>Enter Phone Model Name</span>
+            <input id="paidAndroidModelInput" type="text" placeholder="e.g. Vivo T3, Redmi Note 13, Infinix Note 40" />
+          </label>
+        </div>
+
+        <div id="paidIosFields" class="stack-gap hidden">
+          <label class="field-group">
+            <span>Enter iPhone / iPad Model</span>
+            <input id="paidIosModelInput" type="text" placeholder="e.g. iPhone 15, iPhone 13, iPad Air" />
+          </label>
+        </div>
+
+        <div id="paidPcFields" class="stack-gap hidden">
+          <label class="field-group">
+            <span>Select Emulator</span>
+            <select id="paidEmulatorSelect"></select>
+          </label>
+          <label class="field-group">
+            <span>Enter PC / Laptop Specs</span>
+            <input id="paidPcSpecsInput" type="text" placeholder="e.g. i5 12th Gen, 16GB RAM, GTX 1650" />
+          </label>
+        </div>
+
+        <div class="field-group">
+          <span>Select RAM (Preset Options)</span>
+          <div id="paidRamChips" class="chip-wrap"></div>
+        </div>
+
+        <div class="field-group">
+          <span>Select ROM / Storage (Preset Options)</span>
+          <div id="paidRomChips" class="chip-wrap"></div>
+        </div>
+
+        <p id="paidDetailsError" class="error-text hidden"></p>
+        <button id="paidToQrBtn" class="primary-btn glass-btn" type="button">Next → Payment QR</button>
+      </div>
+
+      <!-- Step 3: QR Code + UTR / Payment Proof + Auto-Copy & IG/TG Redirect -->
+      <div id="paidStepPayment" class="glass-card stack-gap hidden">
+        <div class="step-header-row">
+          <h3>Step 3: Pay via QR &amp; Submit Proof</h3>
+          <button id="backToDetailsBtn" class="mini-pill glass-pill" type="button">Edit Details</button>
+        </div>
+
+        <div class="qr-box">
+          <p class="qr-amount-line">Amount to Pay: <strong id="paymentAmountDisplay">₹149</strong></p>
+          <img id="paymentQrImage" src="qr.png" alt="Payment QR Code" class="qr-image" />
+          <p id="paymentUpiDisplay" class="muted-note">UPI: gsprolex@upi</p>
+        </div>
+
+        <div class="stack-gap">
+          <label class="field-group">
+            <span>UTR / Transaction Reference Number</span>
+            <input id="paymentUtrInput" type="text" placeholder="Enter 12-digit UTR number" />
+          </label>
+
+          <label class="field-group">
+            <span>Your Mobile Number (Optional)</span>
+            <input id="paymentPhoneInput" type="tel" placeholder="Enter contact number for confirmation" />
+          </label>
+
+          <label class="field-group">
+            <span>Screenshot / Payment Note</span>
+            <input id="paymentProofNoteInput" type="text" placeholder="e.g. Paid via GPay, screenshot ready to attach in DM" />
+          </label>
+        </div>
+
+        <p id="paymentFormError" class="error-text hidden"></p>
+
+        <div class="order-preview-box glass-card">
+          <div class="preview-top">
+            <strong>Order Message Preview</strong>
+            <button id="copyOrderOnlyBtn" class="mini-pill glass-pill" type="button">Copy Text</button>
+          </div>
+          <pre id="orderMessagePreview" class="order-preview-text"></pre>
+        </div>
+
+        <div class="dual-btn-row">
+          <button id="sendViaInstagramBtn" class="primary-btn glass-btn" type="button">
+            Copy &amp; Send on Instagram
+          </button>
+          <button id="sendViaTelegramBtn" class="secondary-btn glass-btn" type="button">
+            Copy &amp; Send on Telegram
+          </button>
+        </div>
+        <p id="redirectStatusMsg" class="status-text hidden"></p>
+      </div>
+    </section>
+
+    <!-- 6. Admin Control Panel Sub-View -->
+    <section id="adminView" class="view-section hidden">
+      <div class="view-topbar">
+        <button class="back-btn glass-pill" data-back="hubView" type="button">← Back</button>
+        <h2>Admin Control Panel</h2>
+      </div>
+
+      <div id="adminGateBox" class="glass-card stack-gap">
+        <h3>Admin Authentication</h3>
+        <label class="field-group">
+          <span>Admin Password</span>
+          <input id="adminPasswordInput" type="password" placeholder="Enter admin password" />
+        </label>
+        <button id="adminLoginBtn" class="primary-btn glass-btn" type="button">Login as Admin</button>
+        <p id="adminAuthError" class="error-text hidden"></p>
+      </div>
+
+      <div id="adminDashboardBox" class="stack-gap hidden">
+        <div class="glass-card stack-gap">
+          <h3>Section &amp; Pricing Controls</h3>
+          <label class="toggle-row">
+            <input id="adminPaidToggle" type="checkbox" checked />
+            <span>Enable Paid Sensitivity Section</span>
+          </label>
+
+          <div class="grid-2">
+            <label class="field-group">
+              <span>iOS Price (₹)</span>
+              <input id="adminPriceIos" type="number" min="0" />
+            </label>
+            <label class="field-group">
+              <span>Android Price (₹)</span>
+              <input id="adminPriceAndroid" type="number" min="0" />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field-group">
+              <span>PC Price (₹)</span>
+              <input id="adminPricePc" type="number" min="0" />
+            </label>
+            <label class="field-group">
+              <span>Version Tag</span>
+              <input id="adminVersionTag" type="text" />
+            </label>
+          </div>
+
+          <label class="field-group">
+            <span>UPI Display Label</span>
+            <input id="adminUpiLabel" type="text" />
+          </label>
+
+          <label class="field-group">
+            <span>New Admin Password</span>
+            <input id="adminNewPassword" type="text" placeholder="Leave blank to keep current password" />
+          </label>
+
+          <button id="saveAdminSettingsBtn" class="primary-btn glass-btn" type="button">Save Admin Settings</button>
+          <p id="adminSaveNotice" class="status-text hidden"></p>
+        </div>
+
+        <div class="glass-card stack-gap">
+          <h3>Add Custom Section / Notice</h3>
+          <label class="field-group">
+            <span>Section Title</span>
+            <input id="customSecTitle" type="text" placeholder="e.g. OB56 Patch Notes / Guild Trial Info" />
+          </label>
+          <label class="field-group">
+            <span>Section Content</span>
+            <textarea id="customSecBody" rows="3" placeholder="Write details or instructions..."></textarea>
+          </label>
+          <button id="addCustomSectionBtn" class="secondary-btn glass-btn" type="button">Add Section to Hub</button>
+          <div id="adminCustomSectionList" class="stack-gap"></div>
+        </div>
+
+        <div class="glass-card stack-gap">
+          <h3>Submitted Order Logs (Local Browser)</h3>
+          <div id="adminOrdersList" class="stack-gap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Support Channel Chooser Modal (Instagram vs Telegram) -->
+  <div id="supportModal" class="drawer-backdrop hidden" aria-hidden="true">
+    <div class="glass-card modal-card stack-gap">
+      <div class="drawer-header">
+        <h3>Choose Support Channel</h3>
+        <button id="closeSupportModalBtn" class="icon-btn glass-pill" type="button">✕</button>
+      </div>
+      <p class="muted-note">Your support/order message will be copied automatically before redirecting.</p>
+      <div class="dual-btn-row">
+        <button id="modalSupportIgBtn" class="primary-btn glass-btn" type="button">Open Instagram</button>
+        <button id="modalSupportTgBtn" class="secondary-btn glass-btn" type="button">Open Telegram</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="devices-data.js"></script>
+  <script src="sensi-engine.js"></script>
+  <script src="admin-system.js"></script>
+</body>
+</html>
