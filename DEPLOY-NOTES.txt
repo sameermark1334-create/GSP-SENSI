@@ -1,8 +1,0 @@
-DEPLOYMENT CHECKLIST
-
-1) Use a Node.js 18+ host with a persistent disk/volume. Do not deploy as a Vercel static-only site if you expect user keys, admin changes or uploaded proof images to persist.
-2) Set ADMIN_PASSWORDS in the host's private environment settings to the two admin passwords you already selected, separated by a comma. Do not put them in public JavaScript or a public repository.
-3) Start command: npm start
-4) Mount persistent storage so the project data/ and uploads/ directories survive restarts and redeploys.
-5) Test one admin login, create one limited-use user key, log out, and test that key from a separate browser before sharing access.
-6) Review every paid request and verify payment independently before delivering a paid profile.
