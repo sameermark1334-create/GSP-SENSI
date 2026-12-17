@@ -1,0 +1,8 @@
+{
+  "name":"gsp-rolex-sensi-v3",
+  "version":"3.0.0",
+  "private":true,
+  "description":"GSP Rolex Sensi - glass UI and file-backed Node service",
+  "scripts":{"start":"node server.js"},
+  "engines":{"node":">=18"}
+}
