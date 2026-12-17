@@ -1,0 +1,23 @@
+{
+  "version": 3,
+  "config": {
+    "prices": {
+      "Android": 149,
+      "iOS": 199,
+      "PC": 249
+    },
+    "paymentKey": "",
+    "paymentInstructions": "Complete payment and submit your transaction details.",
+    "telegram": "https://t.me/Gsprolex",
+    "instagram": "https://www.instagram.com/gsprolex/",
+    "youtube": "https://youtube.com/@gsprolex",
+    "paidEnabled": true,
+    "qrPath": "/qr.png",
+    "announcement": "",
+    "catalog": {},
+    "emulators": []
+  },
+  "keys": [],
+  "sessions": {},
+  "orders": []
+}
